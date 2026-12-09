@@ -75,6 +75,18 @@ defmodule CircularBufferTest do
     end
   end
 
+  test "membership uses strict equality in both internal lists" do
+    filling = CB.new([1], 3)
+    assert Enum.member?(filling, 1)
+    refute Enum.member?(filling, 1.0)
+
+    rotated = CB.new([0, 1, 2], 2)
+    assert Enum.member?(rotated, 1)
+    assert Enum.member?(rotated, 2)
+    refute Enum.member?(rotated, 1.0)
+    refute Enum.member?(rotated, 2.0)
+  end
+
   property "can be collected" do
     forall {size, is} <- size_and_list() do
       buffer = Enum.reduce(is, CB.new(size), fn i, cb -> CB.insert(cb, i) end)
