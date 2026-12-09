@@ -75,7 +75,7 @@ defmodule CircularBuffer do
   end
 
   def insert(%CB{a: a, b: []} = cb, item) when a != [] do
-    new_b = a |> Enum.reverse() |> tl()
+    new_b = a |> :lists.reverse() |> tl()
     %{cb | a: [item], b: new_b}
   end
 
@@ -90,7 +90,7 @@ defmodule CircularBuffer do
   """
   @spec to_list(t()) :: list()
   def to_list(%CB{} = cb) do
-    cb.b ++ Enum.reverse(cb.a)
+    cb.b ++ :lists.reverse(cb.a)
   end
 
   @doc """
@@ -157,11 +157,11 @@ defmodule CircularBuffer do
     end
 
     def member?(cb, element) do
-      {:ok, Enum.member?(cb.a, element) or Enum.member?(cb.b, element)}
+      {:ok, :lists.member(element, cb.a) or :lists.member(element, cb.b)}
     end
 
     def reduce(cb, acc, fun) do
-      do_reduce(cb.b, Enum.reverse(cb.a), acc, fun)
+      do_reduce(cb.b, :lists.reverse(cb.a), acc, fun)
     end
 
     defp do_reduce(_b, _a, {:halt, acc}, _fun), do: {:halted, acc}
