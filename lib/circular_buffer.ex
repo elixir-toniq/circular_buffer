@@ -41,6 +41,8 @@ defmodule CircularBuffer do
 
   @doc """
   Creates a new circular buffer with a given size.
+
+  Runs in O(1) time.
   """
   @spec new(non_neg_integer()) :: t()
   def new(size) when is_integer(size) and size >= 0 do
@@ -49,6 +51,8 @@ defmodule CircularBuffer do
 
   @doc """
   Creates a new circular buffer with a given size and contents
+
+  Runs in O(m) time, where `m` is the number of elements in `enumerable`.
   """
   @spec new(Enumerable.t(), non_neg_integer()) :: t()
   def new(enumerable, size) when is_integer(size) and size >= 0 do
@@ -57,6 +61,9 @@ defmodule CircularBuffer do
 
   @doc """
   Inserts a new item into the next location of the circular buffer
+
+  Runs in amortized O(1) time, with O(n) worst-case time when the internal
+  lists need to be rotated and `n` is the buffer size.
   """
   @spec insert(t(), any()) :: t()
   def insert(%CB{a: a, b: [_ | tl_b]} = cb, item) do
@@ -78,6 +85,8 @@ defmodule CircularBuffer do
   @doc """
   Converts a circular buffer to a list. The list is ordered from oldest to newest
   elements based on their insertion order.
+
+  Runs in O(n) time.
   """
   @spec to_list(t()) :: list()
   def to_list(%CB{} = cb) do
@@ -86,6 +95,8 @@ defmodule CircularBuffer do
 
   @doc """
   Returns the newest element in the buffer
+
+  Runs in O(1) time.
 
   ## Examples
 
@@ -103,6 +114,9 @@ defmodule CircularBuffer do
 
   @doc """
   Returns the oldest element in the buffer
+
+  Runs in O(1) time when the oldest-first internal list is nonempty. Otherwise,
+  scans the newest-first list in O(n) time.
   """
   @spec oldest(t()) :: any()
   def oldest(%CB{b: [oldest | _rest]}), do: oldest
@@ -112,6 +126,8 @@ defmodule CircularBuffer do
   Checks the buffer to see if its empty
 
   Returns `true` if the given circular buffer is empty, otherwise `false`.
+
+  Runs in O(1) time.
 
   ## Examples
 
@@ -129,6 +145,8 @@ defmodule CircularBuffer do
 
   @doc """
   Return the max size of the buffer
+
+  Runs in O(1) time.
   """
   @spec max_size(t()) :: non_neg_integer()
   def max_size(%CB{max_size: max_size}), do: max_size
