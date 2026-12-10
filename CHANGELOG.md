@@ -5,6 +5,12 @@
 
 # Changelog
 
+## v1.1.1
+
+* Changes
+  * Switch uses of `Enum` to `:lists` on internal use of lists. This results in
+    shorter Lynx proofs for code using CircularBuffer. No functionality change.
+
 ## v1.1.0
 
 * New features
